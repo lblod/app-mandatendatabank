@@ -76,6 +76,18 @@ Not all required parameters are provided, since deploy specific, see [report-gen
 #### deliver-email-service
 Should have credentials provided, see [deliver-email-service](https://github.com/redpencilio/deliver-email-service)
 
+## API tests
+The `project-scripts` service exposes a read-only API test through mu-cli:
+
+```sh
+mu script project-scripts test-api
+```
+
+It checks only the endpoints that are available through the public API:
+routes, pagination, sorting, filtering, includes, relationships, exports,
+sitemap and filehost. See `scripts/project/README.md` for options and the
+detailed warning explanations.
+
 ## Further info
 The stack is built starting from [mu-project](https://github.com/mu-semtech/mu-project).
 
