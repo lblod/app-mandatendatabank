@@ -12,7 +12,7 @@ export default {
     person: "http://www.w3.org/ns/person#",
     schema: "http://schema.org/",
     prov: "http://www.w3.org/ns/prov#",
-    adms: "https://www.w3.org/ns/adms#",
+    adms: "http://www.w3.org/ns/adms#",
     owl: "http://www.w3.org/2002/07/owl#",
     mu: "http://mu.semte.ch/vocabularies/core/"
   },

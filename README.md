@@ -21,8 +21,8 @@ To proceed:
 # (...)
   mandatendatabank-consumer:
     environment:
-      SYNC_BASE_URL: 'https://loket.lblod.info' # The endpoint of your choice (see later what to choose)
-      DISABLE_INITIAL_SYNC: 'false'
+      DCR_SYNC_BASE_URL: 'https://loket.lblod.info' # The endpoint of your choice (see later what to choose)
+      DCR_DISABLE_INITIAL_SYNC: 'false'
   op-public-consumer:
     environment:
       DCR_SYNC_BASE_URL: "https://organisaties.abb.vlaanderen.be" # or another endpoint
