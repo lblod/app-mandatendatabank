@@ -211,6 +211,14 @@ services:
     labels:
       - "logging=true"
     logging: *default-logging
+  project-scripts:
+    image: semtech/mu-scripts:1.0.0
+    volumes:
+      - ./scripts/project:/app/scripts/
+    restart: "no"
+    labels:
+      - "logging=true"
+    logging: *default-logging
 ################################################################################
 # END DELTAS
 ################################################################################
