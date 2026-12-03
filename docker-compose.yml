@@ -41,7 +41,7 @@ services:
     restart: always
     logging: *default-logging
   deltanotifier:
-    image: semtech/mu-delta-notifier@sha256:d9084f2f6f9562f089338d373dab4dc9a498688ba74be72029d9396c2c10e7eb
+    image: semtech/mu-delta-notifier:0.4.2-rc.0
     volumes:
       - ./config/delta:/config
       - ./data/delta/queues:/queues

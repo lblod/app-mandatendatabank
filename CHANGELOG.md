@@ -5,8 +5,8 @@
 - Add `project-scripts` and a read-only `test-api` contract test for the public API, including the queries used by the frontend. The report stores the `meta.count` of every collection and can compare it with a baseline report.
 - Rename the `virtuoso` service to `triplestore` so the maintenance scripts use their default hostname. Update any local or production override that still targets `virtuoso` before starting the new stack.
 - Upgrade low-risk platform images: nginx 1.30.8, mu-cache 2.3.0, mu-file-service 3.5.3, mu-identifier 1.11.0 and mu-dispatcher 2.1.1.
-- Upgrade migrations, delta notifier and sparql parser: mu-migrations-service 0.9.0, delta-notifier 0.4.1 and sparql-parser 0.0.15. The 0.4.1 tag is missing on Docker Hub, so the compose file pins the v0.4.1 build by digest.
-- Remove the obsolete `optOutMuScopeIds` options from the delta rules. delta-notifier 0.4.1 does not support them, so initial-sync deltas are no longer filtered for the resource cache and report generator.
+- Upgrade migrations, delta notifier and sparql parser: mu-migrations-service 0.9.0, delta-notifier 0.4.2-rc.0 and sparql-parser 0.0.15.
+- Remove the obsolete `optOutMuScopeIds` options from the delta rules. delta-notifier 0.4.2-rc.0 does not support them, so initial-sync deltas are no longer filtered for the resource cache and report generator.
 - Upgrade mu-cl-resources to 1.27.2. Unknown sort and filter fields now return 406 instead of 500; the API test keeps this as a known warning.
 - Upgrade both consumers to delta-consumer 0.4.1.
 - Upgrade Virtuoso to 1.4.0. This requires a database dump and reload.
