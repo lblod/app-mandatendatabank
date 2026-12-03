@@ -49,7 +49,7 @@ services:
       - "logging=true"
     restart: always
     logging: *default-logging
-  virtuoso:
+  triplestore:
     image: redpencil/virtuoso:1.4.0
     environment:
       SPARQL_UPDATE: "true"
@@ -67,7 +67,7 @@ services:
     environment:
       MU_SPARQL_TIMEOUT: '300'
     links:
-      - virtuoso:database
+      - triplestore:database
     volumes:
       - ./config/migrations:/data/migrations
     restart: always
@@ -112,7 +112,7 @@ services:
       - ./data/exports:/share/exports
       - ./config/export:/config
     links:
-      - virtuoso:database
+      - triplestore:database
     restart: always
     labels:
       - "logging=true"
@@ -125,7 +125,7 @@ services:
     environment:
       SITEMAP_MAX_AGE: 5
     links:
-      - virtuoso:database
+      - triplestore:database
     restart: always
     labels:
       - "logging=true"
