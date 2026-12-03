@@ -34,7 +34,7 @@ services:
       - "logging=true"
     logging: *default-logging
   database:
-    image: semtech/sparql-parser:0.0.14
+    image: semtech/sparql-parser:0.0.15
     volumes:
       - ./config/authorization:/config
       - ./data/authorization:/data
@@ -43,7 +43,7 @@ services:
     restart: always
     logging: *default-logging
   deltanotifier:
-    image: cecemel/delta-notifier:0.2.0-beta.2
+    image: semtech/mu-delta-notifier@sha256:d9084f2f6f9562f089338d373dab4dc9a498688ba74be72029d9396c2c10e7eb
     volumes:
       - ./config/delta:/config
       - ./data/delta/queues:/queues
@@ -65,7 +65,7 @@ services:
       - "logging=true"
     logging: *default-logging
   migrations:
-    image: semtech/mu-migrations-service:0.6.0
+    image: semtech/mu-migrations-service:0.9.0
     environment:
       MU_SPARQL_TIMEOUT: '300'
     links:
