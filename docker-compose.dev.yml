@@ -1,4 +1,3 @@
-version: '3.4'
 services:
   mandaten:
     restart: "no"
@@ -12,7 +11,7 @@ services:
     restart: "no"
   deltanotifier:
     restart: "no"
-  virtuoso:
+  triplestore:
     ports:
       - "8890:8890"
     restart: "no"
