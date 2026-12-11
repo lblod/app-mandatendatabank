@@ -21,13 +21,13 @@ To proceed:
 # (...)
   mandatendatabank-consumer:
     environment:
-      SYNC_BASE_URL: 'https://loket.lblod.info' # The endpoint of your choice (see later what to choose)
-      DISABLE_INITIAL_SYNC: 'false'
+      DCR_SYNC_BASE_URL: 'https://loket.lblod.info' # The endpoint of your choice (see later what to choose)
+      DCR_DISABLE_INITIAL_SYNC: 'false'
   op-public-consumer:
     environment:
       DCR_SYNC_BASE_URL: "https://organisaties.abb.vlaanderen.be" # or another endpoint
-      DCR_LANDING_ZONE_DATABASE: "virtuoso" # for the initial sync, we go directly to virtuoso
-      DCR_REMAPPING_DATABASE: "virtuoso" # for the initial sync, we go directly to virtuoso
+      DCR_LANDING_ZONE_DATABASE: "triplestore" # for the initial sync, we go directly to triplestore
+      DCR_REMAPPING_DATABASE: "triplestore" # for the initial sync, we go directly to triplestore
       DCR_DISABLE_DELTA_INGEST: "true"
       DCR_DISABLE_INITIAL_SYNC: "false"
 ```
@@ -65,7 +65,7 @@ In practice, it is going to be loket and their dev and QA variations.
 #### Performance
 - The default virtuoso settings might be too weak if you need to ingest the production data. Hence, there is better config, you can take over in your `docker-compose.override.yml`
 ```
-  virtuoso:
+  triplestore:
     volumes:
       - ./data/db:/data
       - ./config/virtuoso/virtuoso-production.ini:/data/virtuoso.ini
@@ -75,6 +75,18 @@ In practice, it is going to be loket and their dev and QA variations.
 Not all required parameters are provided, since deploy specific, see [report-generator](https://github.com/lblod/delta-producer-report-generator)
 #### deliver-email-service
 Should have credentials provided, see [deliver-email-service](https://github.com/redpencilio/deliver-email-service)
+
+## API tests
+The `project-scripts` service exposes a read-only API test through mu-cli:
+
+```sh
+mu script project-scripts test-api
+```
+
+It checks only the endpoints that are available through the public API:
+routes, pagination, sorting, filtering, includes, relationships, exports,
+sitemap and filehost. See `scripts/project/README.md` for options and the
+detailed warning explanations.
 
 ## Further info
 The stack is built starting from [mu-project](https://github.com/mu-semtech/mu-project).

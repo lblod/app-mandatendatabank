@@ -1,0 +1,28 @@
+{
+  "version": "0.1",
+  "scripts": [
+    {
+      "documentation": {
+        "command": "test-api",
+        "description": "Read-only contract and data test for the public JSON:API",
+        "arguments": [
+          "[--strict]",
+          "[--verbose]",
+          "[--filter text]",
+          "[--json file]",
+          "[--compare file]",
+          "[--allow-count-changes]"
+        ]
+      },
+      "environment": {
+        "image": "node:22-bookworm",
+        "interactive": false,
+        "join_networks": true,
+        "script": "test-api/run.sh"
+      },
+      "mounts": {
+        "app": "/data/app/"
+      }
+    }
+  ]
+}

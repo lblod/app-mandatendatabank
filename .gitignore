@@ -9,6 +9,7 @@
 /data/db/virtuoso.log
 /data/db/virtuoso.pxa
 /data/db/virtuoso.trx
+/data/api-*.json
 /data/exports/*
 /data/imports/*
 /data/sitemap/*
