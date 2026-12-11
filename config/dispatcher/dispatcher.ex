@@ -3,7 +3,7 @@ defmodule Dispatcher do
 
   define_accept_types [
     json: [ "application/json", "application/vnd.api+json" ],
-    html: [ "text/html", "application/xhtml+html" ],
+    html: [ "text/html", "application/xhtml+xml" ],
     any: [ "*/*" ]
   ]
 
@@ -109,9 +109,6 @@ defmodule Dispatcher do
   match "/rechtsgronden/*path", @api do
     forward conn, path, "http://cache/rechtsgronden/"
   end
-  match "/tijdsgebonden-entiteiten/*path", @api do
-    forward conn, path, "http://cache/tijdsgebonden-entiteiten/"
-  end
   match "/tijdsintervallen/*path", @api do
     forward conn, path, "http://cache/tijdsintervallen/"
   end
@@ -131,9 +128,6 @@ defmodule Dispatcher do
   ###############################################################
   get "/delta-files/:id/download", %{ layer: :api_services, accept: %{ any: true } } do
     forward conn, [], "http://file/files/" <> id <> "/download"
-  end
-  get "/sync/mandatarissen/files/*path", %{ layer: :api_services, accept: %{ any: true } } do
-    forward conn, path, "http://mandatarissen-producer/files/"
   end
 
   match "/*_", %{ layer: :not_found } do

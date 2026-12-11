@@ -7,7 +7,7 @@
 ;;;;;;;;;;;;;;;;;
 ;;; configuration
 (in-package :client)
-(setf *backend* "http://virtuoso:8890/sparql")
+(setf *backend* "http://triplestore:8890/sparql")
 (setf dexador.util:*default-connect-timeout* 60)
 (setf dexador.util:*default-read-timeout* 60)
 

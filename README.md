@@ -21,13 +21,13 @@ To proceed:
 # (...)
   mandatendatabank-consumer:
     environment:
-      SYNC_BASE_URL: 'https://loket.lblod.info' # The endpoint of your choice (see later what to choose)
-      DISABLE_INITIAL_SYNC: 'false'
+      DCR_SYNC_BASE_URL: 'https://loket.lblod.info' # The endpoint of your choice (see later what to choose)
+      DCR_DISABLE_INITIAL_SYNC: 'false'
   op-public-consumer:
     environment:
       DCR_SYNC_BASE_URL: "https://organisaties.abb.vlaanderen.be" # or another endpoint
-      DCR_LANDING_ZONE_DATABASE: "virtuoso" # for the initial sync, we go directly to virtuoso
-      DCR_REMAPPING_DATABASE: "virtuoso" # for the initial sync, we go directly to virtuoso
+      DCR_LANDING_ZONE_DATABASE: "triplestore" # for the initial sync, we go directly to triplestore
+      DCR_REMAPPING_DATABASE: "triplestore" # for the initial sync, we go directly to triplestore
       DCR_DISABLE_DELTA_INGEST: "true"
       DCR_DISABLE_INITIAL_SYNC: "false"
 ```
@@ -65,7 +65,7 @@ In practice, it is going to be loket and their dev and QA variations.
 #### Performance
 - The default virtuoso settings might be too weak if you need to ingest the production data. Hence, there is better config, you can take over in your `docker-compose.override.yml`
 ```
-  virtuoso:
+  triplestore:
     volumes:
       - ./data/db:/data
       - ./config/virtuoso/virtuoso-production.ini:/data/virtuoso.ini
